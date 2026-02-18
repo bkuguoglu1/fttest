@@ -1,0 +1,10 @@
+---
+description: PDF/CSV exports and report layout using PDFKit. Branding hooks.
+globs:
+  - FETApp/Reports/**/*.swift
+---
+
+# PDF
+- Cover page (clinic/patient/session), device/firmware/calibration, key metrics, force-time plots, notes/signatures.
+- Use vector charts or high-DPI raster from Charts view. Include data appendix (optional).
+- CSV = timestamp_ms, force_N, status. Provide locale-safe decimals.

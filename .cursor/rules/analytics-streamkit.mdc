@@ -1,0 +1,13 @@
+---
+description: Stream buffers, threshold detection, peak, impulse, RFD, time-to-peak, fatigue index.
+globs:
+  - FETApp/StreamKit/**/*.swift
+---
+
+# Live
+- Maintain ring buffer with timestamps (monotonic). Runtime = now - t0 after threshold-cross.
+- Use robust slope (e.g., Theil–Sen) for RFD option when noisy; default to trapezoidal integration for impulse.
+
+# Post-test
+- Compute peak, TTP, impulse, RFD, fatigue index. Return a single immutable Result struct + annotated events times.
+- All computations must be deterministic and unit-tested with fixture CSVs.

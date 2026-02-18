@@ -1,0 +1,15 @@
+---
+description: CoreBluetooth patterns, GATT I/O, state restoration, packet parsing, CRC, and command API.
+globs:
+  - FETApp/DeviceKit/**/*.swift
+---
+
+# BLE patterns
+- Single DeviceManager (actor) wraps CBCentralManager; expose async streams for measurement packets.
+- Use Notifications for streaming; write-without-response for low-latency control commands.
+- Implement background state restoration; keep reconnection logic idempotent.
+
+# Protocol
+- Parse packets into strongly-typed structs {timestampMs, force_mN, sampleIdx, statusBits, crc}.
+- Validate CRC and drop bad frames; log metrics for dropped samples and jitter.
+- Provide `tare()`, `arm(threshold:units:sampleRate:)`, `start()`, `end()` commands with typed errors.

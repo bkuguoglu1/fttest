@@ -1,0 +1,29 @@
+---
+description: Global rules for FET iOS app — architecture, style, safety, and review gates. Always apply.
+alwaysApply: true
+---
+
+# Project summary
+We are building an iOS Swift/SwiftUI app that connects to a BLE Force Evaluation & Testing (FET) device. Core modules: DeviceKit (CoreBluetooth), StreamKit (buffers + analytics), Domain (models/logic), Persistence (Core Data), ChartsUI (Swift Charts), Reports (PDF/CSV), AppUI (SwiftUI navigation).
+
+# Architecture & coding standards
+- Use Swift 5.9+, target iOS 17+. UI = SwiftUI. Concurrency = async/await. MVVM per feature.
+- Keep modules small and testable. No single files over 400 LOC unless clearly warranted.
+- Public APIs documented with concise doc comments; prefer internal-by-default visibility.
+- Error handling: use `throws`; do not silently swallow errors. Surface user-safe messages in ViewModels.
+- Never block the main thread; heavy work on background actors or Task.detached where appropriate.
+
+# Data & analytics
+- All calculations (peak, runtime, impulse, RFD) run on raw or minimally filtered data. UI may show a smoothed overlay only.
+- Keep a rolling in-memory ring buffer for live charts; persist raw samples to Core Data after each test.
+
+# UI/UX
+- Swift Charts for plots. Provide Dynamic Type, VoiceOver labels, color-contrast-safe choices.
+- Turkish + English localization via `.strings`. Add accessibility identifiers for UI tests.
+
+# Tests & quality
+- XCTest for unit + integration; Snapshot tests for charts/reports. Provide mock BLE peripheral.
+- Definition of done: tests updated/passing, doc comments for public APIs, and a short CHANGELOG entry.
+
+# Git & commits
+- Use Conventional Commits. One logical change per PR. Include “Why/How” in body.

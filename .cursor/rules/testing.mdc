@@ -1,0 +1,11 @@
+---
+description: XCTest patterns, snapshot testing, BLE mock peripheral, fixtures, CI gates.
+globs:
+  - FETAppTests/**/*.swift
+  - FETAppUITests/**/*.swift
+---
+
+# Tests
+- Provide BLE mock that replays fixture packets at chosen rates (simulate jitter/drops).
+- Snapshot tests for charts (fixed seed). Unit tests for analytics against golden CSVs.
+- Minimum coverage threshold 70% for StreamKit + Analytics; block PRs if below.

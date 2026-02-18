@@ -1,0 +1,12 @@
+---
+description: Core Data schema, repositories, compression of samples, and migrations.
+globs:
+  - FETApp/Persistence/**/*.swift
+  - FETApp/Domain/**/*.swift
+---
+
+# Core Data
+- Entities: Patient, Session, Test, SampleBatch, Calibration, Device, Export.
+- Use repositories that return domain models (no NSManagedObject leakage).
+- Store samples delta-encoded + compressed (e.g., LZFSE or zlib); keep sampleRate and startTime with each batch.
+- Automatic lightweight migrations; provide export/import via CSV/JSON.

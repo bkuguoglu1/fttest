@@ -1,0 +1,16 @@
+---
+description: UI layer standards (SwiftUI, Swift Charts), navigation, state, and chart rendering.
+globs:
+  - FETApp/AppUI/**/*.swift
+  - FETApp/ChartsUI/**/*.swift
+---
+
+# SwiftUI
+- Views are intentionally dumb; all logic in ViewModels using @MainActor.
+- Avoid massive View models: prefer small composable ones per screen.
+- Use dependency injection through initializers; never read singletons in views.
+
+# Charts
+- For live charts: maintain a published rolling buffer (10–15 s). Redraw at ~30 fps.
+- Add overlays for threshold-crossing (t0), peak, test end. Provide pinch/scroll zoom for results screens.
+- Do **not** store smoothed series; smoothing is view-only.
